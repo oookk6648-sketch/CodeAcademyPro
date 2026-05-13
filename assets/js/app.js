@@ -1183,13 +1183,39 @@ document.getElementById("languageSelect").addEventListener("change", event => {
   renderCourse();
 });
 
-document.getElementById("contactBtn").addEventListener("click", () => toast(t("contactText")));
+document.getElementById("contactBtn").addEventListener("click", () => scrollToContactSection());
+document.getElementById("contactForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const form = event.target;
+  const name = form.name.value.trim();
+  const email = form.email.value.trim();
+  const message = form.message.value.trim();
+
+  if (!name || !email || !message) {
+    toast("من فضلك أكمل كل الحقول");
+    return;
+  }
+
+  form.reset();
+  toast("تم إرسال الرسالة. شكراً لتواصلك!");
+});
 document.getElementById("themeBtn").addEventListener("click", toggleTheme);
 document.getElementById("submitQuizBtn").onclick = submitQuiz;
 document.getElementById("closeQuizBtn").addEventListener("click", closeQuiz);
 document.getElementById("quizModal").addEventListener("click", event => {
   if (event.target.id === "quizModal") closeQuiz();
 });
+
+function scrollToContactSection() {
+  const section = document.getElementById("contactSection");
+  if (!section) return;
+  section.scrollIntoView({ behavior: "smooth", block: "start" });
+  const card = section.querySelector(".contact-card");
+  if (!card) return;
+  card.classList.add("highlight");
+  setTimeout(() => card.classList.remove("highlight"), 2000);
+  toast("تم التوجيه إلى قسم التواصل");
+}
 
 applyLanguage();
 applyTheme();
