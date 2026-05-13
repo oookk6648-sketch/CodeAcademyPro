@@ -1176,30 +1176,45 @@ document.querySelectorAll(".sidebar-item").forEach(item => {
   });
 });
 
-document.getElementById("languageSelect").addEventListener("change", event => {
-  state.lang = event.target.value;
-  localStorage.setItem("cap_lang", state.lang);
-  applyLanguage();
-  renderCourse();
-});
+const languageSelect = document.getElementById("languageSelect");
+if (languageSelect) {
+  languageSelect.addEventListener("change", event => {
+    state.lang = event.target.value;
+    localStorage.setItem("cap_lang", state.lang);
+    applyLanguage();
+    renderCourse();
+  });
+}
 
-document.getElementById("contactBtn").addEventListener("click", () => scrollToContactSection());
-document.getElementById("contactForm").addEventListener("submit", event => {
-  event.preventDefault();
-  const form = event.target;
-  const name = form.name.value.trim();
-  const email = form.email.value.trim();
-  const message = form.message.value.trim();
+const contactBtn = document.getElementById("contactBtn");
+if (contactBtn) {
+  contactBtn.addEventListener("click", () => scrollToContactSection());
+}
 
-  if (!name || !email || !message) {
-    toast("من فضلك أكمل كل الحقول");
-    return;
-  }
+const contactForm = document.getElementById("contactForm");
+if (contactForm) {
+  contactForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const form = event.target;
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const message = form.message.value.trim();
 
-  form.reset();
-  toast("تم إرسال الرسالة. شكراً لتواصلك!");
-});
-document.getElementById("themeBtn").addEventListener("click", toggleTheme);
+    if (!name || !email || !message) {
+      toast("من فضلك أكمل كل الحقول");
+      return;
+    }
+
+    form.reset();
+    toast("تم إرسال الرسالة. شكراً لتواصلك!");
+  });
+}
+
+const themeBtn = document.getElementById("themeBtn");
+if (themeBtn) {
+  themeBtn.addEventListener("click", toggleTheme);
+}
+
 document.getElementById("submitQuizBtn").onclick = submitQuiz;
 document.getElementById("closeQuizBtn").addEventListener("click", closeQuiz);
 document.getElementById("quizModal").addEventListener("click", event => {
