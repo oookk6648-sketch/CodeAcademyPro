@@ -1,0 +1,91 @@
+﻿<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Academy Pro</title>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- To show real paid ads, create Google AdSense units and fill ADSENSE_CLIENT / ADSENSE_SLOTS in the script. -->
+  
+</head>
+<body>
+  <div class="app-wrapper">
+    <header class="header">
+      <div class="logo"><i data-lucide="code-2"></i><span data-i18n="appTitle">Code Academy Pro</span></div>
+      <div class="header-actions">
+        <select class="select" id="languageSelect" aria-label="Language">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+        </select>
+        <button class="icon-btn" id="themeBtn"><i data-lucide="sun-moon"></i><span data-i18n="theme">الوضع</span></button>
+        <button class="icon-btn" id="contactBtn"><i data-lucide="mail"></i><span data-i18n="contact">تواصل معنا</span></button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <aside class="sidebar">
+        <div class="sidebar-title" data-i18n="paths">المسارات</div>
+        <button class="sidebar-item active" data-course="html"><i data-lucide="file-code"></i><span>HTML</span></button>
+        <button class="sidebar-item" data-course="css"><i data-lucide="palette"></i><span>CSS</span></button>
+        <button class="sidebar-item" data-course="js"><i data-lucide="zap"></i><span>JavaScript</span></button>
+        <button class="sidebar-item" data-course="python"><i data-lucide="terminal"></i><span>Python</span></button>
+        <button class="sidebar-item" data-course="sql"><i data-lucide="database"></i><span>SQL</span></button>
+        <button class="sidebar-item" data-course="typescript"><i data-lucide="braces"></i><span>TypeScript</span></button>
+        <button class="sidebar-item" data-course="java"><i data-lucide="coffee"></i><span>Java</span></button>
+        <button class="sidebar-item" data-course="cpp"><i data-lucide="cpu"></i><span>C++</span></button>
+        <button class="sidebar-item" data-course="csharp"><i data-lucide="hash"></i><span>C#</span></button>
+        <button class="sidebar-item" data-course="php"><i data-lucide="server"></i><span>PHP</span></button>
+        <button class="sidebar-item" data-course="go"><i data-lucide="network"></i><span>Go</span></button>
+        <button class="sidebar-item" data-course="rust"><i data-lucide="shield"></i><span>Rust</span></button>
+        <button class="sidebar-item" data-course="swift"><i data-lucide="smartphone"></i><span>Swift</span></button>
+        <button class="sidebar-item" data-course="kotlin"><i data-lucide="tablet-smartphone"></i><span>Kotlin</span></button>
+        <button class="sidebar-item" data-course="dart"><i data-lucide="layers"></i><span>Dart</span></button>
+
+        <div class="sidebar-title" data-i18n="yourStats">إحصائياتك</div>
+        <div class="mini-stat"><span data-i18n="completedLessons">دروس مكتملة</span><strong id="completedCount">0</strong></div>
+        <div class="mini-stat"><span data-i18n="quizAttemptsToday">اختبارات اليوم</span><strong id="attemptsCount">0/5</strong></div>
+        <div class="mini-stat"><span data-i18n="freeAccess">وصول مجاني</span><strong data-i18n="allLessons">كل الدروس</strong></div>
+
+        <div class="sidebar-title" data-i18n="adArea">مساحة إعلان</div>
+        <div class="ad-slot" data-ad-slot="sidebar" data-i18n="adPlaceholder">مكان إعلان يظهر هنا</div>
+
+        <div class="sidebar-title" data-i18n="toolsTitle">أدوات مهمة</div>
+        <div class="resource-list">
+          <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">VS Code</a>
+          <a href="https://git-scm.com/downloads" target="_blank" rel="noopener">Git</a>
+          <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a>
+          <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a>
+          <a href="https://www.postgresql.org/download/" target="_blank" rel="noopener">PostgreSQL</a>
+          <a href="https://www.jetbrains.com/idea/download/" target="_blank" rel="noopener">IntelliJ IDEA</a>
+          <a href="https://visualstudio.microsoft.com/downloads/" target="_blank" rel="noopener">Visual Studio</a>
+          <a href="https://developer.android.com/studio" target="_blank" rel="noopener">Android Studio</a>
+        </div>
+      </aside>
+
+      <section class="content-area">
+        <div class="ad-slot" data-ad-slot="top-banner" data-i18n="adPlaceholder">مكان إعلان يظهر هنا</div>
+        <div id="courseView"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="quizModal">
+    <section class="quiz-modal" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+      <h2 class="quiz-title" id="quizTitle"></h2>
+      <div class="quiz-info" id="quizInfo"></div>
+      <div id="quizContent"></div>
+      <div class="quiz-result" id="quizResult"></div>
+      <div class="action-row">
+        <button class="secondary-btn" id="closeQuizBtn"><i data-lucide="x"></i><span data-i18n="close">إغلاق</span></button>
+        <button class="primary-btn" id="submitQuizBtn" disabled><i data-lucide="send"></i><span data-i18n="submitAnswer">إرسال الإجابة</span></button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
