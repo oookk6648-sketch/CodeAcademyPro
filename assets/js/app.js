@@ -1,3 +1,5 @@
+const CONTACT_EMAIL = "oookk6648@gmail.com";
+
 const LANGS = {
   ar: {
     dir: "rtl", appTitle: "Code Academy Pro", contact: "تواصل معنا", theme: "الوضع", paths: "المسارات", yourStats: "إحصائياتك",
@@ -6,7 +8,7 @@ const LANGS = {
     completion: "نسبة الإكمال", markDone: "إنهاء الدرس", takeQuiz: "اختبر نفسك", quizLocked: "اختبار مفتوح",
     close: "إغلاق", submitAnswer: "إرسال الإجابة", nextQuestion: "السؤال التالي", restartQuiz: "إعادة الاختبار", chooseAnswer: "اختر إجابة أولاً", correct: "إجابة صحيحة", wrong: "إجابة خاطئة",
     tryTomorrow: "الاختبار مفتوح بدون حد يومي.", attemptsLeft: "محاولات مفتوحة", answerIs: "الإجابة الصحيحة هي",
-    contactText: "البريد: info@codeacademy.com", lessonDone: "تم حفظ الدرس كمكتمل", quizScore: "درجتك", quizFinished: "انتهى الاختبار", questionProgress: "السؤال", deepExplanation: "شرح موسّع", easy: "مبتدئ", medium: "متوسط", advanced: "متقدم"
+    contactText: `البريد: ${CONTACT_EMAIL}`, lessonDone: "تم حفظ الدرس كمكتمل", quizScore: "درجتك", quizFinished: "انتهى الاختبار", questionProgress: "السؤال", deepExplanation: "شرح موسّع", easy: "مبتدئ", medium: "متوسط", advanced: "متقدم"
   },
   en: {
     dir: "ltr", appTitle: "Code Academy Pro", contact: "Contact us", theme: "Theme", paths: "Paths", yourStats: "Your stats",
@@ -15,7 +17,7 @@ const LANGS = {
     completion: "Completion", markDone: "Finish lesson", takeQuiz: "Take quiz", quizLocked: "Open quiz",
     close: "Close", submitAnswer: "Submit answer", nextQuestion: "Next question", restartQuiz: "Restart quiz", chooseAnswer: "Choose an answer first", correct: "Correct answer", wrong: "Wrong answer",
     tryTomorrow: "The quiz is open without a daily limit.", attemptsLeft: "Open attempts", answerIs: "The correct answer is",
-    contactText: "Email: info@codeacademy.com", lessonDone: "Lesson saved as completed", quizScore: "Your score", quizFinished: "Quiz finished", questionProgress: "Question", deepExplanation: "Expanded explanation", easy: "Beginner", medium: "Intermediate", advanced: "Advanced"
+    contactText: `Email: ${CONTACT_EMAIL}`, lessonDone: "Lesson saved as completed", quizScore: "Your score", quizFinished: "Quiz finished", questionProgress: "Question", deepExplanation: "Expanded explanation", easy: "Beginner", medium: "Intermediate", advanced: "Advanced"
   }
 };
 
@@ -1205,8 +1207,13 @@ if (contactForm) {
       return;
     }
 
+    const subject = encodeURIComponent("رسالة عبر موقع Code Academy Pro");
+    const body = encodeURIComponent(`الاسم: ${name}\nالبريد: ${email}\n\n${message}`);
+    const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+
+    window.location.href = mailtoUrl;
     form.reset();
-    toast("تم إرسال الرسالة. شكراً لتواصلك!");
+    toast("تم فتح برنامج البريد لإرسال رسالتك");
   });
 }
 
@@ -1232,9 +1239,17 @@ function scrollToContactSection() {
   toast("تم التوجيه إلى قسم التواصل");
 }
 
+function updateContactLink() {
+  const contactAnchor = document.querySelector('.contact-item a[href^="mailto:"]');
+  if (!contactAnchor) return;
+  contactAnchor.href = `mailto:${CONTACT_EMAIL}`;
+  contactAnchor.textContent = CONTACT_EMAIL;
+}
+
 applyLanguage();
 applyTheme();
 document.querySelectorAll(".sidebar-item").forEach(btn => btn.classList.remove("active"));
 document.querySelector(`.sidebar-item[data-course="${state.course}"]`)?.classList.add("active");
 renderCourse();
+updateContactLink();
 if (window.lucide) lucide.createIcons();
