@@ -18,8 +18,8 @@
           <option value="ar">العربية</option>
           <option value="en">English</option>
         </select>
-        <button class="icon-btn" id="themeBtn"><i data-lucide="sun-moon"></i><span data-i18n="theme">الوضع</span></button>
-        <button class="icon-btn" id="contactBtn"><i data-lucide="mail"></i><span data-i18n="contact">تواصل معنا</span></button>
+        <button type="button" class="icon-btn" id="themeBtn"><i data-lucide="sun-moon"></i><span data-i18n="theme">الوضع</span></button>
+        <button type="button" class="icon-btn" id="contactBtn"><i data-lucide="mail"></i><span data-i18n="contact">تواصل معنا</span></button>
       </div>
     </header>
 
@@ -66,6 +66,40 @@
       <section class="content-area">
         <div class="ad-slot" data-ad-slot="top-banner" data-i18n="adPlaceholder">مكان إعلان يظهر هنا</div>
         <div id="courseView"></div>
+        <section class="contact-panel" id="contactSection">
+          <div class="contact-card">
+            <div class="contact-intro">
+              <span class="contact-eyebrow">تواصل بسهولة</span>
+              <h2>لو حابب تتواصل معي</h2>
+              <p>ابعت لي رسالة هنا لأي استفسار عن الدورات أو المساعدة في البرمجة، وسأرد عليك بأقرب وقت.</p>
+            </div>
+            <div class="contact-features">
+              <div class="contact-item">
+                <span class="contact-label">البريد الإلكتروني</span>
+                <a href="mailto:info@codeacademy.com">info@codeacademy.com</a>
+              </div>
+              <div class="contact-item">
+                <span class="contact-label">رسالة مباشرة</span>
+                <p>اكتب اسمك، بريدك، ورسالتك، وسيصلني إشعار سريع.</p>
+              </div>
+            </div>
+            <form class="contact-form" id="contactForm">
+              <div class="contact-field">
+                <label for="contactName">الاسم</label>
+                <input type="text" id="contactName" name="name" placeholder="اكتب اسمك" required>
+              </div>
+              <div class="contact-field">
+                <label for="contactEmail">البريد الإلكتروني</label>
+                <input type="email" id="contactEmail" name="email" placeholder="example@mail.com" required>
+              </div>
+              <div class="contact-field">
+                <label for="contactMessage">الرسالة</label>
+                <textarea id="contactMessage" name="message" rows="4" placeholder="اكتب سؤالك أو رسالتك هنا" required></textarea>
+              </div>
+              <button type="submit" class="primary-btn">أرسل الرسالة</button>
+            </form>
+          </div>
+        </section>
       </section>
     </main>
   </div>
